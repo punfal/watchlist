@@ -135,6 +135,7 @@
       <p>Letterboxd + Notion &middot; punfalafeel</p>
     </div>
     <div class="top-actions">
+      <button class="link-btn" id="randomBtn" type="button">Random film</button>
       <button class="link-btn" id="exportBtn" type="button">Export CSV</button>
       <a class="link-btn" href="https://letterboxd.com/punfalafeel/" target="_blank" rel="noopener">Letterboxd ↗</a>
     </div>
@@ -254,7 +255,7 @@ const els = {
   stats: $("stats"), progressFill: $("progressFill"), progressLabel: $("progressLabel"), search: $("search"), decade: $("decade"), status: $("status"),
   pageSize: $("pageSize"), sort: $("sort"), rows: $("rows"), clearChecks: $("clearChecks"),
   meta: $("resultsMeta"), pageInfo: $("pageInfo"), pageButtons: $("pageButtons"),
-  reset: $("resetBtn"), exportBtn: $("exportBtn"),
+  reset: $("resetBtn"), exportBtn: $("exportBtn"), randomBtn: $("randomBtn"),
   modal: $("detailsModal"), detailClose: $("detailClose"), detailPoster: $("detailPoster"), detailTitle: $("detailTitle"), detailUk: $("detailUk"), detailYear: $("detailYear"), detailOverview: $("detailOverview"), detailLinks: $("detailLinks")
 };
 
@@ -446,6 +447,12 @@ els.reset.addEventListener("click", () => {
 });
 
 els.exportBtn.addEventListener("click", exportCSV);
+els.randomBtn.addEventListener("click", () => {
+  const rows = getFiltered();
+  if (!rows.length) return;
+  const pick = rows[Math.floor(Math.random() * rows.length)];
+  openDetail(DATA.indexOf(pick));
+});
 
 
 let currentDetailIdx = -1;
